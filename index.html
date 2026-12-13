@@ -1,20 +1,87 @@
 <!doctype html>
-<html lang="fr-CA">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Contrechamp — Site en construction</title>
-<style>
-*{box-sizing:border-box}
-body{margin:auto;width:min(90%,1160px);background:#151115;color:#fff3e3;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;font:16px Arial,sans-serif}
-header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 0}
-strong{font:bold clamp(24px,4vw,44px) Georgia;letter-spacing:-.05em}
-span{border:1px solid;border-radius:50px;padding:7px 12px}
-main{display:grid;align-content:center;background:radial-gradient(circle at 100% 0%,#ffa678,transparent 38%),linear-gradient(135deg,#35142b,#a22445);padding:7%;border-radius:6px}
-h1{font:normal clamp(34px,9vw,114px)/.98 Georgia;letter-spacing:-.05em;margin:.3em 0}
-p{font-size:clamp(16px,2vw,22px);line-height:1.5}
-footer,b{font:bold 12px Arial;text-transform:uppercase;letter-spacing:.14em}
-</style>
-<header><strong>Contrechamp</strong><span>18+</span></header>
-<main><b>Magazine indépendant</b><h1>Site en<br>construction</h1><p>Notre premier numéro se prépare. À bientôt !</p></main>
-<footer>Montréal <small>Contrechamp © 2026</small></footer></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e9">
+  <title>Contrechamp Magazine — Critique et représentation</title>
+  <meta name="description" content="Un magazine indépendant de Montréal consacré au cinéma pour adultes, à la mise en scène et aux personnes qui signent les films.">
+  <link rel="stylesheet" href="assets/magazine.css">
+  <script src="assets/topics.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="container site-header">
+    <div class="topbar">
+      <a class="wordmark" href="./" aria-current="page">Contrechamp</a>
+      <nav aria-label="Navigation principale">
+        <a href="#articles">Articles</a>
+        <a href="#a-propos">À propos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="container">
+    <div class="masthead">
+      <h1>Contrechamp</h1>
+      <div class="masthead-details">
+        <p>Cinéma pour adultes · Critique et représentation</p>
+        <p>Montréal <span aria-hidden="true">·</span> 18+</p>
+      </div>
+    </div>
+
+    <section class="feature" aria-labelledby="une-titre">
+      <div class="feature-body">
+        <p class="kicker">À la une <span>Regards critiques</span></p>
+        <h2 id="une-titre">Que raconte le mot «&nbsp;interracial&nbsp;» au générique d’un film&nbsp;?</h2>
+        <p class="feature-deck">Dans le cinéma pour adultes, une catégorie peut prendre toute la place. Qu’arrive-t-il quand on commence par regarder les noms au générique&nbsp;?</p>
+        <a class="button" href="articles/au-dela-de-l-etiquette.html">Lire l’article en une</a>
+      </div>
+      <img class="feature-image" src="assets/projecteur-1300.webp" srcset="assets/projecteur-680.webp 680w, assets/projecteur-1300.webp 1300w" sizes="(max-width: 760px) 92vw, 55vw" width="1300" height="731" fetchpriority="high" alt="Projecteur de cinéma argentique éclairé d’un faisceau rouge">
+    </section>
+
+    <section id="articles" class="library" aria-labelledby="articles-titre">
+      <div class="section-heading">
+        <h2 id="articles-titre">À lire</h2>
+        <div class="topics" role="group" aria-label="Filtrer les articles par sujet" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">Tous</button>
+          <button type="button" data-filter="representation" aria-pressed="false">Représentation</button>
+          <button type="button" data-filter="mise-en-scene" aria-pressed="false">Mise en scène</button>
+          <button type="button" data-filter="metiers" aria-pressed="false">Métiers du cinéma</button>
+        </div>
+      </div>
+      <p class="visually-hidden" role="status" id="resultats"></p>
+      <div class="article-grid" id="liste-articles">
+        <article class="article-card" data-topic="representation">
+          <p class="kicker">Représentation</p>
+          <h3><a href="articles/au-dela-de-l-etiquette.html">Que raconte le mot «&nbsp;interracial&nbsp;» au générique d’un film&nbsp;?</a></h3>
+          <p>Deux affiches pour un même film et deux façons de regarder qui est à l’écran.</p>
+        </article>
+        <article class="article-card" data-topic="mise-en-scene">
+          <p class="kicker">Mise en scène</p>
+          <h3><a href="articles/ce-que-le-montage-change.html">Ce que le montage change à une scène</a></h3>
+          <p>Une même réplique peut avoir plusieurs sens selon le regard sur lequel le montage s’attarde.</p>
+        </article>
+        <article class="article-card" data-topic="metiers">
+          <p class="kicker">Métiers du cinéma</p>
+          <h3><a href="articles/lire-le-generique.html">Pourquoi lire le générique jusqu’au bout</a></h3>
+          <p>Un générique donne des noms à retenir et des pistes pour choisir son prochain film.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="a-propos" aria-labelledby="a-propos-titre">
+      <div>
+        <p class="kicker">À propos</p>
+        <h2 id="a-propos-titre">Un autre regard sur le cinéma pour adultes</h2>
+      </div>
+      <p>Contrechamp est un magazine indépendant de Montréal. On s’intéresse à la mise en scène, à la façon dont les personnes sont représentées à l’écran et au travail des équipes qui signent les films. Le magazine s’adresse à un public adulte.</p>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <a class="wordmark" href="./">Contrechamp</a>
+    <p>Montréal · Public adulte 18+</p>
+  </footer>
+</body>
+</html>
