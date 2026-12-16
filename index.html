@@ -8,7 +8,7 @@
 <title>Contrechamp Magazine — L'autre regard</title>
 <link rel="stylesheet" href="assets/editorial-tokens.css"><link rel="stylesheet" href="assets/contrechamp.css">
 </head>
-<body>
+<body class="age-locked"><div id="ageGate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="ageTitle" aria-describedby="ageDesc"><div class="age-panel"><div class="age-brand">CONTRECHAMP.</div><div class="age-kicker">ACCÈS RÉSERVÉ AUX ADULTES · 18+</div><h2 id="ageTitle">Avez-vous 18 ans ou plus ?</h2><p id="ageDesc">Ce magazine présente du contenu destiné exclusivement aux adultes. Confirmez votre majorité pour entrer.</p><button id="ageConfirm" type="button">Oui, j'ai 18 ans ou plus</button><a href="https://www.google.com/" id="ageLeave">Non, quitter le site</a><p class="age-small">Cette confirmation ne constitue pas une vérification officielle de l'âge.</p></div></div>
 <div class="topline"><div class="shell"><span>Magazine indépendant · Montréal / International</span><span>Édition numérique · Public adulte 18+</span></div></div>
 <header class="shell">
 <div class="masthead"><a class="brand" href="./" aria-label="Contrechamp Magazine">CONTRECHAMP<span>MAGAZINE · L'AUTRE REGARD</span></a><div class="mast-meta">Culture · Images<br>Personnalités · Perspectives</div></div>
@@ -42,6 +42,7 @@
 <div class="notice"><div class="shell"><span><strong>18+</strong> · <span class="lang-fr">Contenu destiné exclusivement aux adultes. Les vidéos restent hébergées et contrôlées par leurs plateformes d'origine.</span><span class="lang-en">Adults only. Videos remain hosted and controlled by their original platforms.</span></span><span>CONTRECHAMP.</span></div></div>
 <footer class="footer"><div class="shell"><div class="footer-top"><div><div class="footer-brand">CONTRECHAMP.</div><p class="lang-fr">Un magazine indépendant consacré aux images, aux personnalités et aux cultures contemporaines.</p><p class="lang-en">An independent magazine devoted to images, personalities and contemporary cultures.</p></div><p>Édition numérique · Montréal<br>Contact éditorial · À venir</p></div><div class="footer-bottom"><span>© 2026 Contrechamp Magazine</span><span>Design éditorial · Open source · Responsive</span></div></div></footer>
 <script>
+(function(){const gate=document.getElementById("ageGate"),confirm=document.getElementById("ageConfirm");try{if(sessionStorage.getItem("contrechamp-age-confirmed")==="yes"){gate.remove();document.body.classList.remove("age-locked");return;}}catch(e){}confirm.focus();confirm.addEventListener("click",()=>{try{sessionStorage.setItem("contrechamp-age-confirmed","yes");}catch(e){}gate.remove();document.body.classList.remove("age-locked");});})();
 const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
 menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
 document.getElementById('langBtn').addEventListener('click',()=>{const en=!document.body.classList.contains('en');document.body.classList.toggle('en',en);document.documentElement.lang=en?'en':'fr';document.getElementById('langBtn').textContent=en?'FR / EN':'EN / FR';});
