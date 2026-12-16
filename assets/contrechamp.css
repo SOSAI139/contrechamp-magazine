@@ -12,3 +12,8 @@
 
 /* Article navigation additions */
 .feature-read{margin:5px 0 14px}.story-info .read-more{cursor:pointer}.story-card a.read-more:hover,.feature-read:hover{color:var(--cc-red)}
+
+/* Performance: defer external video embeds until the reader presses play. */
+.video-load-button{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;width:100%;height:100%;border:0;border-radius:0;background:linear-gradient(135deg,rgba(12,12,12,.88),rgba(45,45,45,.72));color:#fff;font:700 12px Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s ease}
+.video-load-button:hover,.video-load-button:focus-visible{background:linear-gradient(135deg,rgba(12,12,12,.96),rgba(60,60,60,.88));outline:2px solid #fff;outline-offset:-6px}
+.video-load-button:focus-visible{z-index:5}
